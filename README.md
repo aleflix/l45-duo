@@ -16,7 +16,7 @@ Top: closed, turned right, turned left. Bottom: open, open and turned. The dashe
 
 Until now every app had to fix these problems on its own, one at a time. As far as we know, L45 Duo is the first kit that solves the three together and that you can drop into any page.
 
-On 24 December 2026, between 13:47 and 16:07 CET, we went through the 1,221 repositories and the 471 pull requests and issues that GitHub returned for iPhone Duo and foldable phones, then npm and the web, and opened the 76 closest to this work. Each fix we found solves one part:
+On 24 December 2026, between 13:47 and 16:07 CET, we went through the 1,221 repositories and the 471 pull requests and issues that GitHub returned for iPhone Duo and foldable phones, then npm and the web, and opened the 76 closest to this work. Each of these solves a part:
 
 | Who | What it solves |
 |---|---|
