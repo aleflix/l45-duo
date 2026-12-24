@@ -1,5 +1,5 @@
 /*! L45 Duo 1.2.0 - layout kit for web pages and Home Screen web apps on iPhone Duo.
- *  By L45 Suisse. Plain JavaScript, no dependencies. Goes with l45-duo.css.
+ *  (c) 2026 L45 Suisse Sagl, MIT license. Plain JavaScript, no dependencies. Goes with l45-duo.css.
  *
  *  Duo.start({ app: true, nav: [{ to: 'top', label: 'Home', icon: '<svg ...>' }, ...] });
  *

@@ -2,7 +2,7 @@
 
 ## 1.2.0 - 24 December 2026
 
-First version on GitHub. Names and comments in English, new demo page and tests that run on their own.
+First public version, MIT license. Names and comments in English, new demo page and tests that run on their own.
 
 - Fixed: half of the inner display in Split View (475 x 669) was taken for the outer display, with space left for a camera that is not there.
 

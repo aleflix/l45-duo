@@ -112,16 +112,18 @@ async function anchored(browser, url) {
   for (const [name, moves] of steps) {
     for (const [p, wait] of moves) await page.place(p, wait);
     const before = await nav(page), size = await page.evaluate(() => [Duo.state().free.w + Duo.state().left, innerHeight]);
-    let still = true;
+    let still = true, scrolled = false, read = before.read;   // a short page can end where it started: look at every move
     for (const dy of [-420, -600, 800, -300]) {
       await page.finger(dy, size[0] * 0.4, size[1] * 0.55);
       const now = await nav(page);
+      if (now.read !== read) scrolled = true;
+      read = now.read;
       if (now.box !== before.box || now.buttons !== before.buttons || /[1-9]/.test(now.document)) still = false;
     }
     const after = await nav(page), b = before.box.split(' ').map(Number);
     await page.finger(-250, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2);
     const dragged = await nav(page);
-    const ok = still && after.read !== before.read && dragged.box === before.box && !/[1-9]/.test(dragged.document) && !before.fixed && before.taller <= 0 && !/!/.test(before.buttons);
+    const ok = still && scrolled && dragged.box === before.box && !/[1-9]/.test(dragged.document) && !before.fixed && before.taller <= 0 && !/!/.test(before.buttons);
     report(ok, name, { before, after, dragged });
   }
   report(!page.errors.length, 'no script errors', page.errors);

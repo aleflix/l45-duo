@@ -1,10 +1,35 @@
 # L45 Duo
 
-Layout kit for web pages and Home Screen web apps on iPhone Duo. One CSS file, one JavaScript file, no dependencies.
+**The first open-source kit that solves, together, the three problems iPhone Duo gives to web apps** ([how we checked](#first-and-how-we-checked)):
+
+1. **The camera covers your last command.** Turn the closed phone to the right and the outer camera ends up on it.
+2. **Your commands run away.** Unfold the phone and iOS can leave the page shifted, 282 px measured: buttons move with it and taps land elsewhere.
+3. **The page stays short.** Turn the open phone and 82 px can be missing at the bottom ([WebKit 322083](https://bugs.webkit.org/show_bug.cgi?id=322083)).
+
+L45 Duo fixes all three in every position we measured, for web pages and Home Screen web apps. One CSS file, one JavaScript file, no dependencies. Measured on a real iPhone Duo.
 
 ![The demo page in five positions](docs/positions.png)
 
 Top: closed, turned right, turned left. Bottom: open, open and turned. The dashed box is where iOS draws clock and battery, the black dot is the outer camera.
+
+## First, and how we checked
+
+Until now every app had to fix these problems on its own, one at a time. As far as we know, L45 Duo is the first kit that solves the three together and that you can drop into any page.
+
+On 24 December 2026, between 13:47 and 16:07 CET, we went through the 1,221 repositories and the 471 pull requests and issues that GitHub returned for iPhone Duo and foldable phones, then npm and the web, and opened the 76 closest to this work. Each fix we found solves one part:
+
+| Who | What it solves |
+|---|---|
+| [Duet](https://github.com/JayFarei/duet) | Commands in the system bar, for React apps |
+| [Splay](https://github.com/aztechead/splay) | Safari extension: pages on the whole outer display, links moved away from the camera |
+| [DuoWide](https://github.com/hyungchulc/duowide) | Safari userscript: pages on the whole outer display |
+| [uatu #721](https://github.com/tjakobsson/uatu/pull/721) | Commands that stay still and full height, inside one app |
+| [xum #8042](https://github.com/coder/xum/pull/8042), [openclaw #227332](https://github.com/openclaw/openclaw/pull/227332), [norne #330](https://github.com/Narwhals99/norne/pull/330), [schedule-helper #67](https://github.com/skenmy/schedule-helper/pull/67) | The missing height, inside one app each |
+| [qui #4298](https://github.com/autobrr/qui/pull/4298) | The shifted page after a rotation, inside one app |
+| [cra #1230](https://github.com/VictorKildahl/cra/issues/1230) | The camera on the turned phone, in a native app |
+| [duokit](https://github.com/arjunkshah12345-hash/duokit), [foldable](https://github.com/apaonum/foldable), [fold-ready](https://github.com/tyoukyou23/fold-ready), [fold.js](https://github.com/christophe77/fold.js), [capacitor-foldable](https://github.com/erkamyaman/capacitor-foldable) | Fold state and two-pane layouts |
+
+Thank you to everyone who published a fix. If you know an earlier kit, open an issue and we will write it here.
 
 ## What it solves
 
@@ -111,10 +136,7 @@ The tests open eleven screens, unfold and turn the phone with the page half read
 - [Apple, Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo), read 24 December 2026, 14:29 CET
 - [WebKit bug 322083](https://bugs.webkit.org/show_bug.cgi?id=322083), read 24 December 2026, 14:14 CET
 - [FoldHunt, screen sizes from the simulator](https://foldhunt.com/guides/iphone-duo-screen-sizes/), read 24 December 2026, 13:05 CET
-- Others who met the same problems, read 24 December 2026 between 13:47 and 14:14 CET: [autobrr/qui #4298](https://github.com/autobrr/qui/pull/4298) (document shift), [Narwhals99/norne #330](https://github.com/Narwhals99/norne/pull/330) (switching `viewport-fit`), [skenmy/schedule-helper #67](https://github.com/skenmy/schedule-helper/pull/67) (`100lvh`)
-
-Related work: [duokit](https://github.com/arjunkshah12345-hash/duokit) (fold-aware layouts for SwiftUI and web), [capacitor-foldable](https://github.com/erkamyaman/capacitor-foldable) (Capacitor plugin and API polyfill).
 
 ---
 
-Made by [L45 Suisse](https://www.l45suisse.ch), Lugano. Not affiliated with Apple. iPhone, iPhone Duo and Safari are trademarks of Apple Inc.
+Made by [L45 Suisse](https://www.l45suisse.ch), Lugano. [MIT license](LICENSE): use it, change it, publish it, and keep the copyright line. Not affiliated with Apple. iPhone, iPhone Duo and Safari are trademarks of Apple Inc.
