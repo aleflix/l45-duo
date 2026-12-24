@@ -1,0 +1,118 @@
+/*! L45 Duo 1.2.0 - layout kit for web pages and Home Screen web apps on iPhone Duo.
+ *  By L45 Suisse. No dependencies. Goes with l45-duo.js.
+ *
+ *  Rules: no fixed sizes per phone, only the free space that is really there. The two sides are
+ *  always independent: the system bar can be on the right or on the left. Backgrounds reach the
+ *  edges, text and commands stay in the free space. */
+
+:root {
+  --duo-top: var(--duo-sim-top, env(safe-area-inset-top, 0px));
+  --duo-right: var(--duo-sim-right, env(safe-area-inset-right, 0px));
+  --duo-bottom: var(--duo-sim-bottom, env(safe-area-inset-bottom, 0px));
+  --duo-left: var(--duo-sim-left, env(safe-area-inset-left, 0px));
+
+  --duo-margin: 12px;          /* margin on a free side */
+  --duo-fade: 16px;            /* length of the fade below clock and signal */
+  --duo-background: #fff;      /* color of the veils: set it to the color of your page */
+
+  /* Written by l45-duo.js */
+  --duo-nav-space: 0px;        /* room taken by the commands when they are not in the side bar */
+  --duo-system-top: 0px;       /* side bar: clock, battery and, when upright, the camera */
+  --duo-system-bottom: 0px;    /* side bar: the camera, when the closed phone is turned to the right */
+  --duo-fold: 50%;             /* middle of the fold, from the left */
+  --duo-fold-gap: 20px;        /* gap to leave there */
+}
+
+/* ------------------------------------------------------------------ page */
+.duo-page {
+  box-sizing: border-box;
+  padding:
+    calc(var(--duo-top) + 10px)
+    max(var(--duo-margin), var(--duo-right))
+    calc(var(--duo-bottom) + 14px)
+    max(var(--duo-margin), var(--duo-left));
+}
+html[data-duo-bar=right] .duo-page { padding-left: var(--duo-margin); }
+html[data-duo-bar=left] .duo-page { padding-right: var(--duo-margin); }
+html[data-duo-nav=beside] .duo-page { padding-right: calc(max(8px, var(--duo-right)) + var(--duo-nav-space) + 8px); }
+html[data-duo-nav=bottom] .duo-page { padding-bottom: calc(max(10px, var(--duo-bottom) - 8px) + var(--duo-nav-space) + 18px); }
+html { scroll-padding-top: calc(var(--duo-top) + 18px); scroll-padding-bottom: calc(var(--duo-bottom) + var(--duo-nav-space) + 12px); }
+
+/* A panel adapts to its own width, not to the phone: @container panel (min-width: 540px) { ... } */
+.duo-panel { container-type: inline-size; container-name: panel; }
+
+/* ------------------------------------------------------------- app mode
+ * The screen stays still and only the page scrolls, in the space beside the system bar.
+ * The commands are outside what scrolls, so iOS cannot carry them away. */
+html.duo-app, html.duo-app body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.duo-app body { position: relative; }
+
+/* Home Screen app: full height even when iOS keeps the page short after a rotation (WebKit bug 322083) */
+html.duo-app.duo-installed, html.duo-app.duo-installed body { height: 100vh; height: 100lvh; }
+
+.duo-shell { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.duo-scroller {
+  position: absolute; z-index: 1; inset: 0;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  touch-action: manipulation;   /* pan-y would still let iOS zoom with a double tap */
+}
+.duo-shell > .duo-nav, .duo-shell > .duo-veil, .duo-shell > [data-duo-anchor] { position: absolute; }
+
+html.duo-app[data-duo-bar=right] .duo-scroller { right: calc(var(--duo-right) - 2px); }
+html.duo-app[data-duo-bar=right] .duo-page { padding-right: 2px; }
+html.duo-app[data-duo-bar=left] .duo-scroller { left: calc(var(--duo-left) - 2px); }
+html.duo-app[data-duo-bar=left] .duo-page { padding-left: 10px; }
+html.duo-app[data-duo-nav=beside] .duo-scroller { right: calc(max(8px, var(--duo-right)) + var(--duo-nav-space) + 6px); }
+html.duo-app[data-duo-nav=beside] .duo-page { padding-right: 2px; }
+
+/* -------------------------------------------------------------- commands
+ * In the system bar when there is one, below clock and battery and near the thumb.
+ * Otherwise at the bottom, or beside the page when the screen is short. */
+.duo-nav { position: fixed; z-index: 60; display: none; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; }
+.duo-nav button {
+  appearance: none; -webkit-appearance: none; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.duo-nav button svg { display: block; width: 22px; height: 22px; }
+
+html[data-duo-nav=side] .duo-nav {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  top: calc(var(--duo-system-top) + 4px); bottom: var(--duo-system-bottom);
+}
+html[data-duo-bar=right][data-duo-nav=side] .duo-nav { right: 0; width: var(--duo-right); }
+html[data-duo-bar=left][data-duo-nav=side] .duo-nav { left: 0; width: var(--duo-left); }
+html[data-duo-nav=side] .duo-nav button { flex: 0 1 58px; width: 66px; max-width: calc(100% - 12px); }
+
+html[data-duo-nav=bottom] .duo-nav {
+  display: flex; left: 50%; transform: translateX(-50%); height: 52px;
+  bottom: max(10px, calc(var(--duo-bottom) - 8px)); width: min(430px, calc(100% - 2 * var(--duo-margin)));
+}
+html[data-duo-nav=bottom] .duo-nav button { flex: 1 1 0; height: 100%; }
+
+html[data-duo-nav=beside] .duo-nav {
+  display: flex; flex-direction: column; justify-content: center; width: 56px;
+  right: max(8px, var(--duo-right)); top: calc(var(--duo-top) + 8px); bottom: calc(var(--duo-bottom) + 4px);
+}
+html[data-duo-nav=beside] .duo-nav button { flex: 0 1 54px; width: 100%; }
+
+/* ----------------------------------------------------------------- veils
+ * What scrolls must not show behind clock, battery and commands. At the top the color is solid down to
+ * the edge of the system area, because iOS paints its own halo around the clock; the fade starts below. */
+.duo-veil { position: fixed; left: 0; right: 0; z-index: 55; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.duo-veil-top {
+  top: 0; height: calc(var(--duo-top) + var(--duo-fade));
+  background: linear-gradient(to bottom,
+    var(--duo-background) calc(100% - var(--duo-fade)),
+    color-mix(in srgb, var(--duo-background) 72%, transparent) calc(100% - var(--duo-fade) * .66),
+    color-mix(in srgb, var(--duo-background) 28%, transparent) calc(100% - var(--duo-fade) * .3),
+    transparent);
+}
+.duo-veil-bottom {
+  bottom: 0; height: calc(max(10px, var(--duo-bottom) - 8px) + var(--duo-nav-space) + 26px);
+  background: linear-gradient(to top, var(--duo-background) 62%, transparent);
+}
+html[data-duo-nav=bottom] .duo-veil-bottom { opacity: 1; }
+html[data-duo-scrolled=yes]:not([data-duo-bar=right]):not([data-duo-bar=left]) .duo-veil-top { opacity: 1; }

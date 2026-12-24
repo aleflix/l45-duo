@@ -1,0 +1,10 @@
+{
+  "name": "l45-duo",
+  "version": "1.2.0",
+  "description": "Layout kit for web pages and Home Screen web apps on iPhone Duo. Plain CSS and JavaScript, no dependencies.",
+  "private": true,
+  "author": "L45 Suisse (https://www.l45suisse.ch)",
+  "files": ["l45-duo.css", "l45-duo.js"],
+  "scripts": { "test": "node test/run.js" },
+  "devDependencies": { "playwright": "^1.56.0" }
+}
