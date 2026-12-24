@@ -1,5 +1,14 @@
 # Changelog
 
+## Site and demo - 24 December 2026
+
+The kit did not change.
+
+- Site at https://aleflix.github.io/l45-duo/: a drawn phone that folds, unfolds and turns, with the demo running inside it, with and without the kit.
+- The demo can go on the Home Screen. On an iPhone Duo it checks the five positions and prepares a result to copy.
+- `demo/plain.html`: the same page without the kit.
+- Corrected in the README: the 282 px were measured when the open phone turns upright, not when it unfolds.
+
 ## 1.2.0 - 24 December 2026
 
 First public version, MIT license. Names and comments in English, new demo page and tests that run on their own.

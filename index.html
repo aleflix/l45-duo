@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L45 Duo, the web app kit for iPhone Duo</title>
+<meta name="description" content="The first open-source kit that solves, together, the three problems iPhone Duo gives to web apps: camera over the commands, commands that run away, page that stays short. See it work, or try it on your phone.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e4e9e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101715" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://aleflix.github.io/l45-duo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L45 Duo, the web app kit for iPhone Duo">
+<meta property="og:description" content="The first open-source kit that solves, together, the three problems iPhone Duo gives to web apps.">
+<meta property="og:url" content="https://aleflix.github.io/l45-duo/">
+<meta property="og:image" content="https://aleflix.github.io/l45-duo/docs/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An iPhone Duo drawn with its measures: the outer camera covers the last command of a web app.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/icon-180.png">
+<link rel="stylesheet" href="l45-duo.css">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<div class="duo-page" id="top">
+
+<header class="masthead">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="3" y="5" width="34" height="20" rx="4"/><path class="axis" d="M20 0v30"/><circle cx="32" cy="20" r="2"/></svg>L45 Duo</a>
+  <nav aria-label="Page"><a href="#phone">On your phone</a><a href="#measures">Measures</a><a href="#use">Use it</a><a href="https://github.com/aleflix/l45-duo">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="head">
+    <h1>iPhone Duo gives web apps three problems. L45 Duo is the first kit that solves all three.</h1>
+    <p>One CSS file and one JavaScript file, free and open source. <a href="#first">How we checked that it is the first</a></p>
+  </div>
+
+  <div class="stage" id="stage" data-place="closed">
+    <div class="tools" hidden>
+      <div class="switch" role="group" aria-label="Kit"><button type="button" data-kit="off" aria-pressed="true">Without the kit</button><button type="button" data-kit="on" aria-pressed="false">With L45 Duo</button></div>
+      <div class="places" role="group" aria-label="Position of the phone"></div>
+    </div>
+    <div class="field">
+      <svg class="dims" aria-hidden="true"></svg>
+      <div class="book" aria-hidden="true" hidden><div class="half"></div><div class="cover"><i></i></div></div>
+      <div class="phone">
+        <div class="glass">
+          <iframe class="off" title="Demo page without the kit" src="demo/plain.html?duo=closed" tabindex="-1" aria-hidden="true"></iframe>
+          <iframe class="on" title="Demo page with L45 Duo" src="demo/index.html?duo=closed" tabindex="-1" aria-hidden="true"></iframe>
+          <div class="gap" aria-hidden="true"></div>
+          <div class="system" aria-hidden="true"></div>
+          <div class="clock" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 27 13"><rect x=".6" y=".6" width="22.800" height="11.800" rx="3.600" fill="none" stroke="currentColor" stroke-width="1.200" opacity=".5"/><rect x="2.300" y="2.300" width="15" height="8.400" rx="2" fill="currentColor"/><path d="M25 4.500v4" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" opacity=".5"/></svg></div>
+          <div class="touch"></div>
+        </div>
+        <i class="crease" aria-hidden="true"></i>
+        <i class="camera" aria-hidden="true"></i>
+      </div>
+      <noscript><img src="docs/positions.png" alt="The demo page in the five positions of iPhone Duo"></noscript>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+    <dl class="plate">
+      <div><dt>Position</dt><dd data-cell="place"></dd></div>
+      <div><dt>Page</dt><dd data-cell="page"></dd></div>
+      <div><dt>Safe area</dt><dd data-cell="insets"></dd></div>
+      <div><dt>Room to read</dt><dd data-cell="room"></dd></div>
+      <div><dt>Drawn at</dt><dd data-cell="scale"></dd></div>
+    </dl>
+  </div>
+
+  <ol class="problems">
+    <li><button type="button" data-story="camera" aria-pressed="false"><b>1</b><span><strong>The camera covers your last command</strong>Turn the closed phone to the right and the outer camera ends up on it.</span></button></li>
+    <li><button type="button" data-story="commands" aria-pressed="false"><b>2</b><span><strong>Your commands run away</strong>Unfold the phone, turn it, and iOS can leave them 282 px off. Taps land elsewhere.</span></button></li>
+    <li><button type="button" data-story="height" aria-pressed="false"><b>3</b><span><strong>The page stays short</strong>Turn the open phone and 82 px can be missing at the bottom.</span></button></li>
+  </ol>
+
+  <p class="actions"><a class="sign by-finger" href="demo/">Open the demo</a><a class="sign by-mouse" href="#phone">Try it on your phone</a><a href="https://github.com/aleflix/l45-duo">Get the two files</a></p>
+</section>
+
+<section class="row phone-test" id="phone">
+  <a class="code" href="demo/"><svg viewBox="-2 -2 33 33" role="img" aria-label="QR code of the demo"><path class="ground" d="M-2-2h33v33H-2z"/><path d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h3v1h-3zM14 1h1v1h-1zM16 1h3v1h-3zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h3v1h-3zM15 2h1v1h-1zM17 2h2v1h-2zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h2v1h-2zM13 3h2v1h-2zM17 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM14 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM14 8h3v1h-3zM19 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM0 9h2v1h-2zM3 9h2v1h-2zM7 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h3v1h-3zM19 9h2v1h-2zM22 9h2v1h-2zM27 9h2v1h-2zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h4v1h-4zM15 10h1v1h-1zM19 10h2v1h-2zM23 10h1v1h-1zM25 10h2v1h-2zM28 10h1v1h-1zM1 11h2v1h-2zM4 11h2v1h-2zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h3v1h-3zM18 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM8 12h1v1h-1zM11 12h4v1h-4zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM28 12h1v1h-1zM2 13h1v1h-1zM7 13h3v1h-3zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h2v1h-2zM27 13h2v1h-2zM0 14h3v1h-3zM5 14h2v1h-2zM8 14h2v1h-2zM12 14h4v1h-4zM19 14h3v1h-3zM24 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM15 15h2v1h-2zM18 15h1v1h-1zM20 15h2v1h-2zM23 15h1v1h-1zM0 16h1v1h-1zM5 16h6v1h-6zM12 16h3v1h-3zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM28 16h1v1h-1zM2 17h3v1h-3zM7 17h1v1h-1zM9 17h2v1h-2zM13 17h1v1h-1zM15 17h3v1h-3zM19 17h5v1h-5zM26 17h3v1h-3zM0 18h2v1h-2zM3 18h1v1h-1zM5 18h3v1h-3zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h3v1h-3zM28 18h1v1h-1zM3 19h2v1h-2zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM23 19h2v1h-2zM0 20h3v1h-3zM4 20h7v1h-7zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h6v1h-6zM27 20h1v1h-1zM8 21h3v1h-3zM15 21h2v1h-2zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h3v1h-3zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h1v1h-1zM13 22h5v1h-5zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM10 24h1v1h-1zM13 24h4v1h-4zM18 24h8v1h-8zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h2v1h-2zM12 25h1v1h-1zM14 25h3v1h-3zM18 25h3v1h-3zM24 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h3v1h-3zM15 26h1v1h-1zM17 26h1v1h-1zM20 26h2v1h-2zM24 26h1v1h-1zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM0 28h7v1h-7zM8 28h3v1h-3zM12 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h2v1h-2zM23 28h3v1h-3zM28 28h1v1h-1z"/></svg><span>aleflix.github.io/l45-duo/demo</span></a>
+  <div>
+    <h2>The real test is on the phone</h2>
+    <p>The three problems show up in web apps opened from the Home Screen. The demo is one of them: the page of an invented mountain hut.</p>
+    <ol>
+      <li><span class="if-mouse">Scan the code with your iPhone Duo, or <a href="demo/">open the demo</a>.</span><span class="if-finger"><a href="demo/">Open the demo</a> in Safari.</span></li>
+      <li>Tap Share, then Add to Home Screen, and open it from there.</li>
+      <li>Fold it, unfold it, turn it. The page ticks off the five positions by itself.</li>
+      <li>Tap &ldquo;Without the kit&rdquo; to see the same page written the usual way.</li>
+    </ol>
+    <p>Did a position fail? Copy the result and <a href="https://github.com/aleflix/l45-duo/issues">open an issue</a>. The result stays on your phone until you paste it.</p>
+  </div>
+</section>
+
+<section class="row" id="measures">
+  <div class="side">
+    <h2>Five positions, measured</h2>
+    <p>Read on a real iPhone Duo on 24 December 2026, in a web app opened from the Home Screen. CSS px.</p>
+  </div>
+  <div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table of the five positions">
+    <table>
+      <thead><tr><th scope="col">Position</th><th scope="col">Page</th><th scope="col">Top</th><th scope="col">Right</th><th scope="col">Bottom</th><th scope="col">Left</th><th scope="col">Free space</th><th scope="col">Outer camera</th></tr></thead>
+      <tbody>
+        <tr data-place="closed"><th scope="row">Closed</th><td>466 x 678</td><td>0</td><td>84</td><td>34</td><td>0</td><td>382 x 644</td><td>top right</td></tr>
+        <tr data-place="closed-right"><th scope="row">Closed, turned right</th><td>678 x 466</td><td>0</td><td>84</td><td>34</td><td>0</td><td>594 x 432</td><td>bottom right</td></tr>
+        <tr data-place="closed-left"><th scope="row">Closed, turned left</th><td>678 x 466</td><td>0</td><td>0</td><td>34</td><td>84</td><td>594 x 432</td><td>top left</td></tr>
+        <tr data-place="open"><th scope="row">Open</th><td>669 x 951</td><td>82</td><td>0</td><td>34</td><td>0</td><td>669 x 835</td><td>none</td></tr>
+        <tr data-place="open-landscape"><th scope="row">Open, turned either way</th><td>951 x 669</td><td>0</td><td>84</td><td>34</td><td>0</td><td>867 x 635</td><td>none</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><code>screen.width</code> and <code>screen.height</code> always say 466 x 678, even when the phone is open. In a Safari tab the page does not reach under the side bar, so the closed phone gives 382 or 594 px of width (<a href="https://webkit.org/blog/18486/webkit-features-for-safari-27-1/">WebKit&rsquo;s own table</a>).</p>
+  </div>
+</section>
+
+<section class="row" id="use">
+  <div class="side">
+    <h2>Two files and one call</h2>
+    <p>Up to six commands. The kit puts them where they fit: in the side bar, at the bottom or beside the page.</p>
+    <p><code>Duo.check(true)</code> lists every text or command that is covered, in your tests and on the phone.</p>
+    <p><a href="https://github.com/aleflix/l45-duo#quick-start">Quick start, options and tests</a></p>
+  </div>
+  <div class="snippet"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1,
+  maximum-scale=1, user-scalable=no, viewport-fit=cover"&gt;
+&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;
+&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;
+&lt;link rel="stylesheet" href="l45-duo.css"&gt;
+
+&lt;main class="duo-page"&gt;
+  &lt;section class="duo-panel" id="trail"&gt;...&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script src="l45-duo.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+Duo.start({
+  app: true,
+  nav: [
+    { to: 'top', label: 'Hut', icon: '&lt;svg ...&gt;' },
+    { to: '#trail', label: 'Trail', icon: '&lt;svg ...&gt;' }
+  ]
+});
+&lt;/script&gt;</code></pre></div>
+</section>
+
+<section class="row" id="first">
+  <div class="side"><h2>First, and how we checked</h2></div>
+  <div>
+  <p>Others solved these problems one at a time, nearly always inside their own app. As far as we know, nobody had put the three together in a kit that goes into any page.</p>
+  <p>On 24 December 2026 we went through the 1,221 repositories and the 471 pull requests and issues that GitHub returned for iPhone Duo and foldable phones, then npm and the web, and opened the 76 closest to this work. <a href="https://github.com/aleflix/l45-duo#first-and-how-we-checked">Here is everyone who solved a part</a>. If you know an earlier kit, <a href="https://github.com/aleflix/l45-duo/issues">tell us</a> and we will write it there.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <dl class="plate">
+    <div><dt>Drawn by</dt><dd><a href="https://www.l45suisse.ch">L45 Suisse, Lugano</a></dd></div>
+    <div><dt>Kit</dt><dd>1.2.0</dd></div>
+    <div><dt>License</dt><dd><a href="https://github.com/aleflix/l45-duo/blob/main/LICENSE">MIT</a></dd></div>
+    <div><dt>Date</dt><dd>24 December 2026</dd></div>
+  </dl>
+  <p>Not affiliated with Apple. iPhone, iPhone Duo and Safari are trademarks of Apple Inc. This site has no cookies and no trackers.</p>
+</footer>
+</div>
+
+<script src="l45-duo.js"></script>
+<script>Duo.start();</script>
+<script src="site/site.js"></script>
+</body>
+</html>

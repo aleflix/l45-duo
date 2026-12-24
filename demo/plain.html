@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hut, no kit">
+<meta name="theme-color" content="#1b2a24">
+<meta name="robots" content="noindex">
+<title>Hut 2140 without the kit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="hut.css">
+<style>
+/* The same page written the usual way: safe-area insets around the text, commands fixed at the bottom.
+ * The --duo-sim-* variables only let the site draw it on a computer. */
+:root {
+  --top: var(--duo-sim-top, env(safe-area-inset-top, 0px)); --right: var(--duo-sim-right, env(safe-area-inset-right, 0px));
+  --bottom: var(--duo-sim-bottom, env(safe-area-inset-bottom, 0px)); --left: var(--duo-sim-left, env(safe-area-inset-left, 0px));
+}
+.duo-page { box-sizing: border-box; padding: calc(var(--top) + 10px) max(12px, var(--right)) calc(var(--bottom) + 70px) max(12px, var(--left)); }
+.duo-panel { container-type: inline-size; container-name: panel; }
+@media (min-width: 760px) {
+  #stage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  header { grid-column: 1 / -1; }
+  .column { display: grid; gap: 12px; min-width: 0; }
+}
+nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; padding: 5px 0 var(--bottom); background: var(--night-2); border-top: 1px solid var(--night-line); }
+nav button {
+  -webkit-appearance: none; appearance: none; position: relative; flex: 1 1 0; min-width: 0; height: 46px; margin: 0; padding: 0; border: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; color: inherit; font: inherit;
+}
+nav button svg { width: 22px; height: 22px; }
+nav button > i { right: calc(50% - 21px); top: 0; }
+nav button.on { color: var(--moon); }
+#back { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1px solid var(--night-line); border-radius: 14px; color: var(--moon-soft); font-size: 14px; }
+#back a { flex: none; color: var(--sign); font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- content -->
+<div class="duo-page" id="stage">
+  <header>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f6b52"/><path d="M6 29 16 14l6 8 4-5 8 12z" fill="#f4efe4"/><circle cx="28" cy="11" r="3.500" fill="#f5c518"/></svg>
+    <div><h1 data-duo-fit="15">Hut 2140</h1><p>Open until 4 October</p></div>
+  </header>
+  <div class="column">
+    <section class="duo-panel" id="trail"><h2>Trail</h2>
+      <svg class="map" viewBox="0 0 600 330" role="img" aria-label="Trail from the lake to the hut"><rect width="600" height="330" rx="14" fill="#e6eadb"/><path d="M0 250 90 170l60 50 110-130 80 90 60-60 200 150v60H0z" fill="#cbd6bd"/><path d="M0 330V280l120-40 130 40 150-50 200 60v40z" fill="#b4c5a2"/><ellipse cx="110" cy="290" rx="80" ry="20" fill="#8fbcc9"/><path d="M150 278C210 250 190 210 250 200s60 30 110 0 40-60 100-80" fill="none" stroke="#d9822b" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><g fill="#1f6b52"><circle cx="150" cy="278" r="8"/><circle cx="305" cy="211" r="8"/><circle cx="460" cy="120" r="10"/></g><text x="60" y="262">Lake</text><text x="318" y="236">Spring</text><text x="478" y="116">Hut 2140</text></svg>
+    </section>
+    <section class="duo-panel" id="kitchen"><h2>Kitchen</h2><ul><li>Barley soup <em>14</em></li><li>Polenta with mushrooms <em>19</em></li><li>Alpine cheese board <em>22</em></li><li>Potato rosti and egg <em>17</em></li><li>Blueberry tart <em>8</em></li><li>Herbal tea <em>5</em></li><li>Fresh bread for the walk <em>4</em></li></ul></section>
+  </div>
+  <div class="column">
+    <section class="duo-panel" id="numbers"><h2>Today</h2>
+      <div class="numbers">
+        <div><b>18</b><span data-duo-fit="9" data-duo-fit-group="n">Beds free</span></div><div><b>9&deg;</b><span data-duo-fit="9" data-duo-fit-group="n">Outside</span></div><div><b>2 h</b><span data-duo-fit="9" data-duo-fit-group="n">From the lake</span></div>
+        <div><b>640</b><span data-duo-fit="9" data-duo-fit-group="n">Metres of climb</span></div><div><b>7</b><span data-duo-fit="9" data-duo-fit-group="n">Dishes</span></div><div><b>21:14</b><span data-duo-fit="9" data-duo-fit-group="n">Sunset</span></div>
+      </div>
+    </section>
+    <section class="duo-panel" id="weather"><h2>Weather</h2><ul><li>Morning <em>clear, 6&deg;</em></li><li>Noon <em>clouds, 11&deg;</em></li><li>Afternoon <em>showers, 9&deg;</em></li><li>Evening <em>clear, 5&deg;</em></li></ul><p>Showers are likely after three. Start early and be back at the spring by two.</p></section>
+    <section class="duo-panel" id="notes"><h2>Notes</h2><p>The bridge below the spring is new. The old path along the stream stays closed.</p><p>Bring a sleeping liner: blankets are in the rooms, sheets are not.</p><p>Water from the fountain is good to drink. The next one is at the lake.</p><p>Dogs sleep in the small room beside the stairs. Tell us when you book.</p></section>
+  </div>
+</div>
+<!-- /content -->
+<nav aria-label="Hut sections">
+  <button type="button" data-to=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 12 5l9 14zM10 19v-4h4v4"/></svg><span>Hut</span></button>
+  <button type="button" data-to="trail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a3 3 0 0 1 0-6h6"/></svg><span>Trail</span></button>
+  <button type="button" data-to="numbers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V5"/></svg><span>Today</span></button>
+  <button type="button" data-to="kitchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7V4M12 7V3M15 7V4M3 20h18"/></svg><span>Kitchen</span></button>
+  <button type="button" data-to="weather"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-7.950A6 6 0 0 0 6 11.500 3.300 3.300 0 0 0 7 18z"/></svg><span>Weather</span></button>
+  <button type="button" data-to="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg><span>Notes</span><i>1</i></button>
+</nav>
+<script>
+(function () {
+  var buttons = [].slice.call(document.querySelectorAll('nav button'));
+  function light(on) { buttons.forEach(function (b) { b.classList.toggle('on', b === on); }); }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-to'));
+      light(b);
+      window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 10 : 0, behavior: 'smooth' });
+    });
+  });
+  light(buttons[0]);
+  // On a phone: the way back to the page with the kit.
+  if (!/[?&]duo=/.test(location.search)) {
+    document.querySelector('header').insertAdjacentHTML('afterend', '<div id="back"><span>Same page, no kit. Fold it, unfold it, turn it.</span><a href="./">With the kit</a></div>');
+  }
+})();
+</script>
+</body>
+</html>

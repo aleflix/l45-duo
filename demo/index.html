@@ -3,66 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hut 2140">
-<meta name="theme-color" content="#f3efe6">
-<title>Hut 2140 - L45 Duo demo</title>
+<meta name="theme-color" content="#1b2a24">
+<meta name="description" content="Demo of L45 Duo, the layout kit for web apps on iPhone Duo. Put it on the Home Screen, then fold, unfold and turn the phone.">
+<title>Hut 2140, the L45 Duo demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="../l45-duo.css">
+<link rel="stylesheet" href="hut.css">
 <style>
-/* An invented mountain hut. Everything here is demo content. */
-:root { --paper: #f3efe6; --card: #fffdf8; --ink: #22302b; --soft: #64736c; --line: #ddd6c6; --pine: #1f6b52; --sun: #d9822b; --duo-background: var(--paper); }
-html, body { background: var(--paper); }
-body, .duo-shell { margin: 0; color: var(--ink); font: 15px/1.45 ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-#stage { display: grid; gap: 12px; align-items: start; max-width: 1180px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); }
+/* What this page adds on top of the kit. Positions come from the attributes the kit writes on <html>. */
 html[data-duo-size=wide] #stage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
-html[data-duo-size=wide]:not([data-duo-fold=none])[data-duo-bar=right] #stage { grid-template-columns: calc(var(--duo-fold) - var(--duo-fold-gap) / 2 - var(--duo-margin)) minmax(0, 1fr); column-gap: var(--duo-fold-gap); }
-html[data-duo-size=wide] #stage { grid-template-areas: "head head" "trail numbers" "trail weather" "kitchen weather" "kitchen notes"; grid-template-rows: auto auto auto auto 1fr; }
-html[data-duo-size=wide] header { grid-area: head; }
-html[data-duo-size=wide] #trail { grid-area: trail; } html[data-duo-size=wide] #numbers { grid-area: numbers; } html[data-duo-size=wide] #kitchen { grid-area: kitchen; } html[data-duo-size=wide] #weather { grid-area: weather; } html[data-duo-size=wide] #notes { grid-area: notes; }
-header { display: flex; align-items: center; gap: 12px; min-height: 52px; }
-header svg { flex: none; width: 40px; height: 40px; }
-header div { min-width: 0; flex: 1; }
-header h1 { margin: 0; font-size: 22px; line-height: 1.15; white-space: nowrap; overflow: hidden; }
-header p { margin: 2px 0 0; color: var(--soft); font-size: 13px; }
+html[data-duo-size=wide] header, html[data-duo-size=wide] #check { grid-column: 1 / -1; }
+html[data-duo-size=wide] .column { display: grid; gap: 12px; min-width: 0; }
+/* two columns that meet at the fold */
+html[data-duo-size=wide]:not([data-duo-fold=none])[data-duo-bar=right] #stage {
+  grid-template-columns: calc(var(--duo-fold) - var(--duo-fold-gap) / 2 - var(--duo-margin)) minmax(0, 1fr); column-gap: var(--duo-fold-gap);
+}
 /* open and upright: the title uses the free band beside the clock */
 html[data-duo-band=yes] .duo-page { padding-top: 14px; }
 html[data-duo-band=yes] header { min-height: calc(var(--duo-top) - 14px); margin-right: 146px; }
-section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; min-width: 0; box-sizing: border-box; }
-section h2 { margin: 0 0 10px; font-size: 16px; }
-.numbers { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@container panel (min-width: 540px) { .numbers { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.numbers div { background: var(--paper); border-radius: 12px; padding: 10px 6px 8px; text-align: center; min-width: 0; }
-.numbers b { display: block; font-size: 23px; line-height: 1.1; color: var(--pine); }
-.numbers span { display: block; margin-top: 3px; overflow: hidden; white-space: nowrap; font-size: 12px; color: var(--soft); }
-ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 12px; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); } li:first-child { border: 0; padding-top: 0; }
-li em { flex: none; font-style: normal; color: var(--soft); } p { margin: 0 0 8px; }
-.map { display: block; width: 100%; height: auto; } .map text { font-size: 13px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #e6eadb; stroke-width: 4px; }
-.duo-nav { color: var(--soft); } .duo-nav button { border-radius: 14px; } .duo-nav button span { font-size: 11px; line-height: 12px; font-weight: 600; } .duo-nav button.on { color: var(--pine); background: rgba(31, 107, 82, .12); }
-.duo-nav button > i { position: absolute; right: 9px; top: 3px; min-width: 17px; height: 17px; border-radius: 9px; background: var(--sun); color: #fff; font: 700 11px/17px system-ui; text-align: center; }
-html[data-duo-nav=bottom] .duo-nav, html[data-duo-nav=beside] .duo-nav { box-sizing: border-box; padding: 3px 5px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 6px 22px rgba(34, 48, 43, .14); }
+
+.duo-nav button { border-radius: 14px; }
+.duo-nav button.on { color: var(--moon); background: rgba(244, 239, 228, .13); }
+html[data-duo-nav=bottom] .duo-nav, html[data-duo-nav=beside] .duo-nav {
+  box-sizing: border-box; padding: 3px 5px; border: 1px solid var(--night-line); border-radius: 20px;
+  background: var(--night-2); box-shadow: 0 6px 22px rgba(8, 14, 11, .4);
+}
 html[data-duo-nav=beside] .duo-nav { height: fit-content; margin: auto 0; padding: 4px 3px; }
 </style>
 </head>
 <body>
+<!-- content -->
 <div class="duo-page" id="stage">
   <header>
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f6b52"/><path d="M6 29 16 14l6 8 4-5 8 12z" fill="#f3efe6"/><circle cx="28" cy="11" r="3.500" fill="#d9822b"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f6b52"/><path d="M6 29 16 14l6 8 4-5 8 12z" fill="#f4efe4"/><circle cx="28" cy="11" r="3.500" fill="#f5c518"/></svg>
     <div><h1 data-duo-fit="15">Hut 2140</h1><p>Open until 4 October</p></div>
   </header>
-  <section class="duo-panel" id="trail"><h2>Trail</h2>
-    <svg class="map" viewBox="0 0 600 330" role="img" aria-label="Trail from the lake to the hut"><rect width="600" height="330" rx="14" fill="#e6eadb"/><path d="M0 250 90 170l60 50 110-130 80 90 60-60 200 150v60H0z" fill="#cbd6bd"/><path d="M0 330V280l120-40 130 40 150-50 200 60v40z" fill="#b4c5a2"/><ellipse cx="110" cy="290" rx="80" ry="20" fill="#8fbcc9"/><path d="M150 278C210 250 190 210 250 200s60 30 110 0 40-60 100-80" fill="none" stroke="#d9822b" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><g fill="#1f6b52"><circle cx="150" cy="278" r="8"/><circle cx="305" cy="211" r="8"/><circle cx="460" cy="120" r="10"/></g><text x="60" y="262">Lake</text><text x="318" y="236">Spring</text><text x="478" y="116">Hut 2140</text></svg>
-  </section>
-  <section class="duo-panel" id="numbers"><h2>Today</h2>
-    <div class="numbers">
-      <div><b>18</b><span data-duo-fit="9" data-duo-fit-group="n">Beds free</span></div><div><b>9&deg;</b><span data-duo-fit="9" data-duo-fit-group="n">Outside</span></div><div><b>2 h</b><span data-duo-fit="9" data-duo-fit-group="n">From the lake</span></div>
-      <div><b>640</b><span data-duo-fit="9" data-duo-fit-group="n">Metres of climb</span></div><div><b>7</b><span data-duo-fit="9" data-duo-fit-group="n">Dishes</span></div><div><b>21:14</b><span data-duo-fit="9" data-duo-fit-group="n">Sunset</span></div>
-    </div>
-  </section>
-  <section class="duo-panel" id="kitchen"><h2>Kitchen</h2><ul><li>Barley soup <em>14</em></li><li>Polenta with mushrooms <em>19</em></li><li>Alpine cheese board <em>22</em></li><li>Potato rosti and egg <em>17</em></li><li>Blueberry tart <em>8</em></li><li>Herbal tea <em>5</em></li><li>Fresh bread for the walk <em>4</em></li></ul></section>
-  <section class="duo-panel" id="weather"><h2>Weather</h2><ul><li>Morning <em>clear, 6&deg;</em></li><li>Noon <em>clouds, 11&deg;</em></li><li>Afternoon <em>showers, 9&deg;</em></li><li>Evening <em>clear, 5&deg;</em></li></ul><p style="margin-top:12px">Showers are likely after three. Start early and be back at the spring by two.</p></section>
-  <section class="duo-panel" id="notes"><h2>Notes</h2><p>The bridge below the spring is new. The old path along the stream stays closed.</p><p>Bring a sleeping liner: blankets are in the rooms, sheets are not.</p><p>Water from the fountain is good to drink. The next one is at the lake.</p><p>Dogs sleep in the small room beside the stairs. Tell us when you book.</p></section>
+  <div class="column">
+    <section class="duo-panel" id="trail"><h2>Trail</h2>
+      <svg class="map" viewBox="0 0 600 330" role="img" aria-label="Trail from the lake to the hut"><rect width="600" height="330" rx="14" fill="#e6eadb"/><path d="M0 250 90 170l60 50 110-130 80 90 60-60 200 150v60H0z" fill="#cbd6bd"/><path d="M0 330V280l120-40 130 40 150-50 200 60v40z" fill="#b4c5a2"/><ellipse cx="110" cy="290" rx="80" ry="20" fill="#8fbcc9"/><path d="M150 278C210 250 190 210 250 200s60 30 110 0 40-60 100-80" fill="none" stroke="#d9822b" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><g fill="#1f6b52"><circle cx="150" cy="278" r="8"/><circle cx="305" cy="211" r="8"/><circle cx="460" cy="120" r="10"/></g><text x="60" y="262">Lake</text><text x="318" y="236">Spring</text><text x="478" y="116">Hut 2140</text></svg>
+    </section>
+    <section class="duo-panel" id="kitchen"><h2>Kitchen</h2><ul><li>Barley soup <em>14</em></li><li>Polenta with mushrooms <em>19</em></li><li>Alpine cheese board <em>22</em></li><li>Potato rosti and egg <em>17</em></li><li>Blueberry tart <em>8</em></li><li>Herbal tea <em>5</em></li><li>Fresh bread for the walk <em>4</em></li></ul></section>
+  </div>
+  <div class="column">
+    <section class="duo-panel" id="numbers"><h2>Today</h2>
+      <div class="numbers">
+        <div><b>18</b><span data-duo-fit="9" data-duo-fit-group="n">Beds free</span></div><div><b>9&deg;</b><span data-duo-fit="9" data-duo-fit-group="n">Outside</span></div><div><b>2 h</b><span data-duo-fit="9" data-duo-fit-group="n">From the lake</span></div>
+        <div><b>640</b><span data-duo-fit="9" data-duo-fit-group="n">Metres of climb</span></div><div><b>7</b><span data-duo-fit="9" data-duo-fit-group="n">Dishes</span></div><div><b>21:14</b><span data-duo-fit="9" data-duo-fit-group="n">Sunset</span></div>
+      </div>
+    </section>
+    <section class="duo-panel" id="weather"><h2>Weather</h2><ul><li>Morning <em>clear, 6&deg;</em></li><li>Noon <em>clouds, 11&deg;</em></li><li>Afternoon <em>showers, 9&deg;</em></li><li>Evening <em>clear, 5&deg;</em></li></ul><p>Showers are likely after three. Start early and be back at the spring by two.</p></section>
+    <section class="duo-panel" id="notes"><h2>Notes</h2><p>The bridge below the spring is new. The old path along the stream stays closed.</p><p>Bring a sleeping liner: blankets are in the rooms, sheets are not.</p><p>Water from the fountain is good to drink. The next one is at the lake.</p><p>Dogs sleep in the small room beside the stairs. Tell us when you book.</p></section>
+  </div>
 </div>
+<!-- /content -->
 <script src="../l45-duo.js"></script>
 <script>
 (function () {
@@ -78,5 +77,6 @@ html[data-duo-nav=beside] .duo-nav { height: fit-content; margin: auto 0; paddin
   Duo.badge(5, 1);
 })();
 </script>
+<script src="check.js"></script>
 </body>
 </html>

@@ -3,14 +3,16 @@
 **The first open-source kit that solves, together, the three problems iPhone Duo gives to web apps** ([how we checked](#first-and-how-we-checked)):
 
 1. **The camera covers your last command.** Turn the closed phone to the right and the outer camera ends up on it.
-2. **Your commands run away.** Unfold the phone and iOS can leave the page shifted, 282 px measured: buttons move with it and taps land elsewhere.
+2. **Your commands run away.** Unfold the phone, turn it, and iOS can leave the page shifted, 282 px measured: buttons move with it and taps land elsewhere.
 3. **The page stays short.** Turn the open phone and 82 px can be missing at the bottom ([WebKit 322083](https://bugs.webkit.org/show_bug.cgi?id=322083)).
 
 L45 Duo fixes all three in every position we measured, for web pages and Home Screen web apps. One CSS file, one JavaScript file, no dependencies. Measured on a real iPhone Duo.
 
-![The demo page in five positions](docs/positions.png)
+**[See it work](https://aleflix.github.io/l45-duo/)** on a drawn phone, with and without the kit. If you have an iPhone Duo, open the **[demo](https://aleflix.github.io/l45-duo/demo/)**, add it to the Home Screen, then fold, unfold and turn: the page ticks off the five positions by itself.
 
-Top: closed, turned right, turned left. Bottom: open, open and turned. The dashed box is where iOS draws clock and battery, the black dot is the outer camera.
+![The demo page in five positions, with their measures](docs/positions.png)
+
+CSS px. The hatched corner is where iOS writes clock and battery, the black dot is the outer camera.
 
 ## First, and how we checked
 
@@ -39,7 +41,7 @@ Safe-area insets tell you how much space the system takes. They do not tell you 
 |---|---|
 | The system bar takes 84 px on one side, and the side changes | Puts your commands in that bar, below clock and battery. Without a bar they go to the bottom, or beside the page on short screens |
 | The outer camera is a hole in that bar. Turn the closed phone to the right and it ends up under your last command | Knows where the camera goes in each position and keeps that spot free |
-| Unfold or turn the phone while a Home Screen app is open and iOS can leave the document shifted: 282 px measured. `position: fixed` elements move with the page, taps land elsewhere | The screen stays still and only the page scrolls inside it. If the document moves anyway, it goes back to zero |
+| Unfold or turn the phone while a Home Screen app is open and iOS can leave the document shifted: 282 px measured when the open phone turns upright. `position: fixed` elements move with the page, taps land elsewhere | The screen stays still and only the page scrolls inside it. If the document moves anyway, it goes back to zero |
 | After turning the open phone the page can stay 82 px short, with an empty band at the bottom ([WebKit 322083](https://bugs.webkit.org/show_bug.cgi?id=322083)) | Uses `100lvh`. If height is still missing it makes iOS measure again, three times at most |
 | `innerWidth` and `innerHeight` lag behind while the phone unfolds | Measures the real box and looks again after 0.06, 0.3, 0.9 and 2 seconds |
 | iOS paints a halo around the clock, page content shows behind it | A veil that is solid down to the edge of the system area and fades below it |
@@ -59,6 +61,8 @@ iPhone Duo, app opened from the Home Screen, 24 December 2026. CSS px, scale 3.
 | Open, turned either way | 951 x 669 | 0 | 84 | 34 | 0 | 867 x 635 |
 
 `screen.width` and `screen.height` always say 466 x 678, even when the phone is open. Do not use them.
+
+In a Safari tab the page does not reach under the side bar, so the closed phone gives 382 or 594 px of width ([WebKit's table](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/)). The three problems belong to web apps opened from the Home Screen.
 
 ## Quick start
 
@@ -111,7 +115,9 @@ For a normal page leave out `app: true` and the zoom limits in the viewport tag.
 
 ## Try it and test it
 
-Open `demo/index.html?duo=closed` in a window of the size in the table above. Other values: `closed-right`, `closed-left`, `open`, `open-landscape`, `split-right`, `split-left`.
+On an iPhone Duo open the [demo](https://aleflix.github.io/l45-duo/demo/) from the Home Screen. It checks every position while you turn the phone and prepares a result you can copy into an issue. "Without the kit" opens the same page written the usual way (`demo/plain.html`).
+
+On a computer open `demo/index.html?duo=closed` in a window of the size in the table above. Other values: `closed-right`, `closed-left`, `open`, `open-landscape`, `split-right`, `split-left`.
 
 ```
 npm install
@@ -119,7 +125,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests open eleven screens, unfold and turn the phone with the page half read, tap every command and imitate the 82 px bug. `PHOTOS=1 npm test` also saves a picture of every position.
+The tests open eleven screens, unfold and turn the phone with the page half read, tap every command and imitate the 82 px bug. Then they check the site and the demo as a Home Screen app. `PHOTOS=1 npm test` also saves a picture of every position.
 
 ## Limits
 

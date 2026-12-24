@@ -1,0 +1,72 @@
+/* An invented mountain hut: demo content, shared by index.html (with the kit) and plain.html (without).
+ * The page is dark on purpose: in a Home Screen app clock and battery are written on top of it. */
+:root {
+  --night: #1b2a24; --night-2: #2a3c35; --night-line: #3d524a; --moon: #f4efe4; --moon-soft: #a8bab1;
+  --card: #f8f4eb; --well: #ece5d6; --ink: #22302b; --soft: #5d6c65; --line: #ddd5c4;
+  --pine: #1f6b52; --sun: #d9822b; --sign: #f5c518; --bad: #b3321b;
+  --duo-background: var(--night);
+}
+html, body { background: var(--night); }
+body, .duo-shell {
+  margin: 0; color: var(--moon); -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  font: 15px/1.45 ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------ hut */
+#stage { display: grid; gap: 12px; align-items: start; max-width: 1180px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); }
+.column { display: contents; }
+#trail { order: 1; } #numbers { order: 2; } #kitchen { order: 3; } #weather { order: 4; } #notes { order: 5; }
+
+header { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+header svg { flex: none; width: 40px; height: 40px; }
+header div { min-width: 0; flex: 1; }
+header h1 { margin: 0; font-size: 22px; line-height: 1.15; white-space: nowrap; overflow: hidden; }
+header p { margin: 2px 0 0; color: var(--moon-soft); font-size: 13px; }
+
+section { box-sizing: border-box; min-width: 0; padding: 14px; border-radius: 18px; background: var(--card); color: var(--ink); }
+section h2 { margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
+section p { margin: 0 0 8px; } section p:last-child { margin-bottom: 0; }
+
+.numbers { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container panel (min-width: 540px) { .numbers { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.numbers div { min-width: 0; padding: 10px 6px 8px; border-radius: 12px; background: var(--well); text-align: center; }
+.numbers b { display: block; font-size: 23px; line-height: 1.1; color: var(--pine); }
+.numbers span { display: block; margin-top: 3px; overflow: hidden; white-space: nowrap; font-size: 12px; color: var(--soft); }
+
+section ul { list-style: none; margin: 0; padding: 0; }
+section ul li { display: flex; gap: 12px; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
+section ul li:first-child { border: 0; padding-top: 0; }
+section ul li em { flex: none; font-style: normal; color: var(--soft); }
+section ul + p { margin-top: 12px; }
+
+.map { display: block; width: 100%; height: auto; }
+.map text { font-size: 13px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #e6eadb; stroke-width: 4px; }
+
+/* ---------------------------------------------- commands, same look in both pages */
+nav { color: var(--moon-soft); }
+nav button span { font-size: 11px; line-height: 12px; font-weight: 600; }
+nav button > i {
+  position: absolute; right: 9px; top: 3px; min-width: 17px; height: 17px; border-radius: 9px;
+  background: var(--sun); color: #201204; font: 700 11px/17px system-ui, sans-serif; text-align: center;
+}
+nav button:focus-visible { outline: 2px solid var(--sign); outline-offset: -2px; }
+
+/* ------------------------------------------------ on a real phone: check.js */
+#check { order: 0; border: 1px solid var(--sign); background: var(--night-2); color: var(--moon); }
+#check h2 { display: flex; justify-content: space-between; gap: 12px; }
+#check h2 em { flex: none; font-style: normal; color: var(--sign); }
+#check ol { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; max-width: 420px; margin: 0 0 12px; padding: 0; }
+#check li { display: grid; place-items: center; flex: 1 1 0; min-height: 58px; border-radius: 12px; }
+#check li svg { overflow: visible; fill: none; stroke: #7f938a; stroke-width: 1.4; }
+#check li circle { fill: #7f938a; stroke: none; }
+#check li .tick { stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#check li.now { background: rgba(244, 239, 228, .1); }
+#check li.ok svg { stroke: #7fd3b0; } #check li.ok rect { fill: rgba(127, 211, 176, .3); } #check li.ok circle { fill: #7fd3b0; }
+#check li.bad svg { stroke: #ff9a80; } #check li.bad rect { fill: rgba(255, 154, 128, .3); } #check li.bad circle { fill: #ff9a80; }
+#check p { color: var(--moon-soft); }
+#check .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#check .actions button { -webkit-appearance: none; appearance: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--night-line); border-radius: 12px; background: none; color: var(--moon); font: inherit; font-weight: 600; cursor: pointer; }
+#check .actions .copy { border-color: var(--sign); background: var(--sign); color: #221a02; }
+#check .actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sign); font-weight: 600; }
+#check textarea { box-sizing: border-box; width: 100%; margin-top: 10px; padding: 10px; border: 1px solid var(--night-line); border-radius: 10px; background: var(--night); color: var(--moon); font: 12px/1.4 ui-monospace, Menlo, monospace; }
+#check [hidden] { display: none; }

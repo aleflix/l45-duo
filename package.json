@@ -3,12 +3,12 @@
   "version": "1.2.0",
   "description": "Layout kit for web pages and Home Screen web apps on iPhone Duo: camera kept free, commands that stay still, full height. Plain CSS and JavaScript, no dependencies.",
   "license": "MIT",
-  "homepage": "https://github.com/aleflix/l45-duo",
+  "homepage": "https://aleflix.github.io/l45-duo/",
   "repository": { "type": "git", "url": "git+https://github.com/aleflix/l45-duo.git" },
   "keywords": ["iphone-duo", "foldable", "pwa", "safe-area", "home-screen", "css"],
   "private": true,
   "author": "L45 Suisse (https://www.l45suisse.ch)",
   "files": ["l45-duo.css", "l45-duo.js"],
-  "scripts": { "test": "node test/run.js" },
+  "scripts": { "test": "node test/run.js && node test/site.js" },
   "devDependencies": { "playwright": "^1.56.0" }
 }
